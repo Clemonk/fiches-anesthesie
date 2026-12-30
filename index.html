@@ -78,6 +78,7 @@ label{display:block;font-weight:600;font-size:16px;margin:20px 0 6px}
 #d th,#d td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);min-width:84px}#d th{font-weight:600;border-bottom:2px solid var(--ink)}#d td:first-child{font-weight:600}
 #d .urg{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;padding:8px 14px;border-radius:8px;background:#b3201a;color:#fff;font-size:18px;text-align:center}
 
+#d a.lf{color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#e0b800;padding:6px 0;margin:-6px 0}#d a.lf::after{content:' ›';text-decoration:none}
 #d a.rf{display:inline-block;min-width:24px;margin:-6px 0 -6px 3px;padding:4px 6px;border-radius:6px;background:var(--soft);font-size:13px;line-height:1.1;font-weight:600;text-align:center;text-decoration:underline;vertical-align:2px}
 #d .cles a.rf{background:rgba(0,0,0,.1)}
 #d .top [data-rq]{padding:0 0 0 14px;vertical-align:middle;min-width:44px}#d .top [data-rq] svg{display:block;margin-left:auto}
@@ -121,7 +122,7 @@ const BARRE='<div class="w rq" hidden><input id="dq" type="search" enterkeyhint=
 // dans une fiche, le numéro de source ouvre le document
 let SRC=[];
 const jour=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''};
-const lk=t=>esc(t).replace(/ ?\[(\d+)\]/g,(_,n)=>{const s=SRC[n-1];return s&&/^https?:\/\//.test(s.u)?`<a class="rf" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer" title="${esc(s.t)}" aria-label="Source ${n} : ${esc(s.t)}">${n}</a>`:`<sup>${n}</sup>`}),URLF='fiches.json',CACHE='donnees';
+const nums=t=>esc(t).replace(/ ?\[(\d+)\]/g,(_,n)=>{const s=SRC[n-1];return s&&/^https?:\/\//.test(s.u)?`<a class="rf" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer" title="${esc(s.t)}" aria-label="Source ${n} : ${esc(s.t)}">${n}</a>`:`<sup>${n}</sup>`}),URLF='fiches.json',CACHE='donnees';
 const lire=k=>{try{return localStorage.getItem(k)}catch{return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let F=[],maj='',charge=false,grp='',q='',ouvert=null,occupe=false,etat='';
 function recu(d){
@@ -155,8 +156,23 @@ function dessine(){
   if(!h)h=!charge?(etat==='hors'?'<div class="empty"><h2>Aucune fiche enregistrée</h2><p>Ouvrez l\'appli une première fois avec du réseau.</p></div>':''):nq?'<div class="empty"><h2>Aucune fiche trouvée</h2><p>Essayez un autre mot.</p></div>':'<div class="empty"><h2>Aucune fiche validée</h2><p>Les fiches apparaissent ici après validation et publication.</p></div>';
   $('#res').innerHTML=h;
 }
+const APPLI='';
+// renvois entre fiches : « Nom », nom écrit dans une ligne « voir… », ou « voir la fiche » (le sujet de la ligne)
+const ALIAS={'laryngospasme':'laryngospasme-et-enfant-enrhume','cephalee':'cephalee-apres-breche-durale','pre eclampsie':'pre-eclampsie-severe-et-eclampsie','fracture ouverte':'fracture-de-jambe-et-fracture-ouverte','fracture de jambe':'fracture-de-jambe-et-fracture-ouverte','fracture de hanche':'fracture-de-l-extremite-superieure-du-femur','craniotomie':'craniotomie-pour-traumatisme-cranien-grave','arret cardiaque':'arret-cardiaque-au-bloc','hyperkaliemie':'hyperkaliemie-menacante','anaphylaxie':'anaphylaxie-peranesthesique','bronchospasme':'bronchospasme-peroperatoire','anesthesiques locaux':'intoxication-aux-anesthesiques-locaux','regles generales':'antibioprophylaxie-regles-generales'};
+const plat=s=>{let o='';const m=[];for(let i=0;i<s.length;i++)for(const k of s[i].replace(/œ/gi,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()){o+=k;m.push(i)}return [o,m]};
+let LN=[];
+function noms(fs,moi){const l=fs.map(f=>[norm(f.nom),f.id]);for(const k in ALIAS)if(fs.some(f=>f.id===ALIAS[k]))l.push([k,ALIAS[k]]);
+  LN=l.filter(x=>x[0].length>4&&x[1]!==moi).sort((a,b)=>b[0].length-a[0].length).map(([n,id])=>[n,id,new RegExp('(^|[^a-z0-9])('+n.split(' ').join('[^a-z0-9\u0001]+')+')(?![a-z0-9])','g')])}
+function lk(t){const [o,m]=plat(t),P=[],pris=(a,b)=>P.some(p=>a<p[1]&&b>p[0]),mot=(re,id)=>{re.lastIndex=0;let r;while(r=re.exec(o)){const a=m[r.index+r[1].length],b=m[r.index+r[0].length-1]+1;if(!pris(a,b))P.push([a,b,id])}};
+  for(const r of t.matchAll(/«\s*([^«»]+?)\s*»/g)){const n=norm(r[1]),h=LN.find(x=>x[0]===n)||(n.length>4&&LN.filter(x=>x[0].startsWith(n+' '))||[]).find((x,i,l)=>l.every(y=>y[1]===x[1]));if(h){const a=r.index+r[0].indexOf(r[1]);P.push([a,a+r[1].length,h[1]])}}
+  const c0=t.split('\u0001'),h0=c0[1]!==undefined&&LN.find(x=>x[0]===norm(c0[0]));if(h0)P.push([0,c0[0].length,h0[1]]);
+  if(/\bvoir\b|\bfiches?\b/.test(o)){for(const [,id,re] of LN)mot(re,id);
+    for(const r of t.matchAll(/(voir )?la fiche(?= ou\b| et\b|[\s\u0001]*$|[,.;])/gi)){const a=r.index,p=P.filter(x=>x[1]<=a).sort((x,y)=>y[0]-x[0])[0];if(p&&!pris(a,a+r[0].length))P.push([a,a+r[0].length,p[2]])}
+    if(APPLI)for(const r of t.matchAll(/application (?:Anticoagulants|dédiées?)/g))if(!pris(r.index,r.index+r[0].length))P.push([r.index,r.index+r[0].length,''])}
+  let h='',z=0;for(const [a,b,id] of P.sort((x,y)=>x[0]-y[0])){h+=nums(t.slice(z,a))+(id?`<a class="lf" href="#" data-l="${esc(id)}">${esc(t.slice(a,b))}</a>`:`<a class="lf" href="${APPLI}" target="_blank" rel="noopener noreferrer">${esc(t.slice(a,b))}</a>`);z=b}
+  return h+nums(t.slice(z))}
 // lignes d'une rubrique : « ## » sous-titre, « > » pourquoi, « | a | b | » tableau (1re ligne = en-têtes)
-function corps(l){let h='',m='',T=[];const fin=()=>{if(m==='t'&&T.length){const [a,...r]=T;h+=`<div class="tb" tabindex="0"><table><thead><tr>${a.map(c=>`<th scope="col">${lk(c)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(c=>`<td>${lk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;T=[]}else if(m==='u')h+='</ul>';m=''};
+function corps(l){let h='',m='',T=[];const fin=()=>{if(m==='t'&&T.length){const [a,...r]=T;h+=`<div class="tb" tabindex="0"><table><thead><tr>${a.map(c=>`<th scope="col">${nums(c)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${lk(x.join('\u0001')).split('\u0001').map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;T=[]}else if(m==='u')h+='</ul>';m=''};
   for(const x of l){if(x[0]==='|'){if(m!=='t'){fin();m='t'}T.push(x.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()))}
     else if(x.startsWith('## ')){fin();h+=`<h4>${lk(x.slice(3))}</h4>`}
     else if(x.startsWith('> ')){fin();h+=`<p class="pq"><b>Comprendre</b> ${lk(x.slice(2))}</p>`}
@@ -164,12 +180,12 @@ function corps(l){let h='',m='',T=[];const fin=()=>{if(m==='t'&&T.length){const 
   fin();return h}
 const aj=a=>`<div class="maj"><span class="new">Veille, ${esc(jour(a.date))}</span>${a.conflit?`<p><b>À revoir dans la fiche :</b> ${esc(a.conflit)}</p>`:''}<pre>${esc(a.texte)}</pre></div>`;
 function montre(id){
-  const f=F.find(x=>x.id===id);if(!f)return;ouvert=id;SRC=f.sources||[];const u=f.ajouts||[],noms=f.sections.map(s=>s.t),d=$('#d');
-  d.innerHTML=`<div class="top"><div class="w"><button data-x>Fermer</button><span>Validée le ${esc(jour(f.date_validation))}${LOUPE}</span></div>${BARRE}</div><div class="w"><h2 tabindex="-1">${esc(f.nom)}</h2>
+  const f=F.find(x=>x.id===id);if(!f)return;ouvert=id;SRC=f.sources||[];const u=f.ajouts||[],rub=f.sections.map(s=>s.t),d=$('#d');noms(F,id);
+  d.innerHTML=`<div class="top"><div class="w"><button data-x>${history.state?.p?'Retour':'Fermer'}</button><span>Validée le ${esc(jour(f.date_validation))}${LOUPE}</span></div>${BARRE}</div><div class="w"><h2 tabindex="-1">${esc(f.nom)}</h2>
   ${/^https:\/\//.test(f.urgence?.u||'')?`<a class="urg" href="${esc(f.urgence.u)}" target="_blank" rel="noopener noreferrer">${esc(f.urgence.t)}</a>`:''}
   ${f.cles.length?`<div class="cles"><ul>${f.cles.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></div>`:''}
   ${f.sections.length?`<div class="chips">${f.sections.map((s,i)=>`<button data-j="sc${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
-  ${u.filter(a=>!noms.includes(a.rubrique)).map(aj).join('')}
+  ${u.filter(a=>!rub.includes(a.rubrique)).map(aj).join('')}
   ${f.sections.map((s,i)=>`<section class="sc" id="sc${i}"><h3>${esc(s.t)}</h3>${u.filter(a=>a.rubrique===s.t).map(aj).join('')}${corps(s.l)}</section>`).join('')}
   ${f.sources.length?`<h3>Sources</h3><ol>${f.sources.map(s=>`<li>${/^https?:\/\//.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`:esc(s.t)}</li>`).join('')}</ol>`:''}
   <p class="warn">Les lignes sans numéro ni source nommée relèvent de la pratique usuelle ou du raisonnement. Aide-mémoire, à adapter au patient et aux protocoles du service.</p></div>`;
@@ -178,11 +194,12 @@ function montre(id){
 function ferme(){ouvert=null;$('#d').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(b.id==='act'){b.textContent='Vérification…';actualise()}
-  else if(D.f){montre(D.f);const f=F.find(x=>x.id===D.f);if(q.trim()&&!f._h.includes(norm(q)))ouvreR(q.trim());try{history.pushState({f:D.f},'')}catch{}}
+  else if(D.f){try{history.pushState({f:D.f},'')}catch{}montre(D.f);const f=F.find(x=>x.id===D.f);if(q.trim()&&!f._h.includes(norm(q)))ouvreR(q.trim())}
   else if('g' in D){grp=D.g;dessine()}
   else if(D.j)document.getElementById(D.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
   else if('x' in D){if(history.state?.f)history.back();else ferme()}});
-addEventListener('popstate',()=>{if(history.state?.f)montre(history.state.f);else ferme()});
+addEventListener('popstate',()=>{const s=history.state;if(s?.f){montre(s.f);$('#d').scrollTop=s.y||0}else ferme()});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(!l)return;e.preventDefault();history.replaceState({...history.state,y:$('#d').scrollTop},'');history.pushState({f:l.dataset.l,p:1},'');montre(l.dataset.l)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ouvert){if(!$('#d .rq').hidden)fermeR();else $('#d [data-x]').click()}});
 $('#q').addEventListener('input',e=>{q=e.target.value;dessine()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualise()});addEventListener('online',actualise);
