@@ -77,6 +77,13 @@ label{display:block;font-weight:600;font-size:16px;margin:20px 0 6px}
 #d .tb{overflow-x:auto;margin:8px 0 14px}#d table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
 #d th,#d td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);min-width:84px}#d th{font-weight:600;border-bottom:2px solid var(--ink)}#d td:first-child{font-weight:600}
 #d .urg{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;padding:8px 14px;border-radius:8px;background:#b3201a;color:#fff;font-size:18px;text-align:center}
+
+#d a.rf{display:inline-block;min-width:24px;margin:-6px 0 -6px 3px;padding:4px 6px;border-radius:6px;background:var(--soft);font-size:13px;line-height:1.1;font-weight:600;text-align:center;text-decoration:underline;vertical-align:2px}
+#d .cles a.rf{background:rgba(0,0,0,.1)}
+#d .top [data-rq]{padding:0 0 0 14px;vertical-align:middle;min-width:44px}#d .top [data-rq] svg{display:block;margin-left:auto}
+#d .top .rq{gap:4px;padding-bottom:8px}#d .top .rq input{flex:1;width:auto;min-height:44px;font-size:16px;padding:0 10px;background:#fff;color:#17150c;border-color:#17150c}
+#d .top .rq button{min-width:40px;padding:0 4px;font-size:18px}#d .top .rq [data-rx]{font-size:15px}#dn{white-space:nowrap;font-size:14px;padding:0 4px}
+#d.rech .chips{position:static}#d mark{background:#ffd60a;color:#17150c;border-radius:3px}#d .cles mark{background:#fff}#d mark.ici{background:#17150c;color:#ffd60a;outline:2px solid #ffd60a}
 #toast{position:fixed;inset:auto 16px calc(92px + env(safe-area-inset-bottom,0px));z-index:9;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;min-height:52px}
 #toast button{font-weight:700;padding:0 14px;text-decoration:underline}
 
@@ -94,8 +101,27 @@ header{padding-top:calc(18px + env(safe-area-inset-top,0px))}
 <script>
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>String(s||'').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+// recherche dans la fiche : sans accents ni majuscules
+const plie=s=>{let o='';const m=[];for(let i=0;i<s.length;i++)for(const k of s[i].replace(/œ/gi,'oe').replace(/[’ʼ]/g,"'").replace(/\s/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()){o+=k;m.push(i)}return [o,m]};
+let MK=[],mi=-1;
+function cherche(t,va=true){const d=$('#d');d.querySelectorAll('mark').forEach(m=>{const p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
+  MK=[];mi=-1;const n=plie(t.trim())[0],c=$('#dn');if(n.length<2){c.textContent='';return}
+  const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.closest('.top,.bar,.chips,.rf,.urg,button')?2:1}),N=[];while(w.nextNode())N.push(w.currentNode);
+  for(const x of N){const [o,m]=plie(x.data),P=[];for(let i=o.indexOf(n);i>=0;i=o.indexOf(n,i+n.length))P.push([m[i],m[i+n.length-1]+1]);
+    if(!P.length)continue;const f=document.createDocumentFragment();let z=0;for(const [a,b] of P){if(a<z)continue;f.append(x.data.slice(z,a));const k=document.createElement('mark');k.textContent=x.data.slice(a,b);f.append(k);MK.push(k);z=b}f.append(x.data.slice(z));x.replaceWith(f)}
+  if(MK.length)vers(0,va);else c.textContent='Aucun'}
+function vers(i,va=true){if(!MK.length)return;MK[mi]?.classList.remove('ici');mi=(i+MK.length)%MK.length;const k=MK[mi];k.classList.add('ici');$('#dn').textContent=`${mi+1} sur ${MK.length}`;if(va)k.scrollIntoView({block:'center'})}
+function ouvreR(t=''){const r=$('#d .rq');r.hidden=false;$('#d').classList.add('rech');const c=$('#dq');c.value=t;if(t)cherche(t);else c.focus()}
+document.addEventListener('input',e=>{if(e.target.id==='dq')cherche(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id==='dq'&&e.key==='Enter'){e.preventDefault();vers(mi+(e.shiftKey?-1:1));e.target.blur()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('rq' in b.dataset){$('#d .rq').hidden?ouvreR():fermeR()}else if(b.dataset.rn)vers(mi+ +b.dataset.rn);else if('rx' in b.dataset)fermeR()});
+function fermeR(){cherche('');$('#dq').value='';$('#d .rq').hidden=true;$('#d').classList.remove('rech')}
+const LOUPE='<button data-rq aria-label="Rechercher dans la fiche"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>';
+const BARRE='<div class="w rq" hidden><input id="dq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="Mot dans la fiche" aria-label="Mot à chercher dans la fiche"><span id="dn" role="status"></span><button data-rn="-1" aria-label="Résultat précédent">↑</button><button data-rn="1" aria-label="Résultat suivant">↓</button><button data-rx aria-label="Fermer la recherche">✕</button></div>';
+// dans une fiche, le numéro de source ouvre le document
+let SRC=[];
 const jour=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''};
-const lk=t=>esc(t).replace(/ ?\[(\d+)\]/g,'<sup>$1</sup>'),URLF='fiches.json',CACHE='donnees';
+const lk=t=>esc(t).replace(/ ?\[(\d+)\]/g,(_,n)=>{const s=SRC[n-1];return s&&/^https?:\/\//.test(s.u)?`<a class="rf" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer" title="${esc(s.t)}" aria-label="Source ${n} : ${esc(s.t)}">${n}</a>`:`<sup>${n}</sup>`}),URLF='fiches.json',CACHE='donnees';
 const lire=k=>{try{return localStorage.getItem(k)}catch{return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let F=[],maj='',charge=false,grp='',q='',ouvert=null,occupe=false,etat='';
 function recu(d){
@@ -138,8 +164,8 @@ function corps(l){let h='',m='',T=[];const fin=()=>{if(m==='t'&&T.length){const 
   fin();return h}
 const aj=a=>`<div class="maj"><span class="new">Veille, ${esc(jour(a.date))}</span>${a.conflit?`<p><b>À revoir dans la fiche :</b> ${esc(a.conflit)}</p>`:''}<pre>${esc(a.texte)}</pre></div>`;
 function montre(id){
-  const f=F.find(x=>x.id===id);if(!f)return;ouvert=id;const u=f.ajouts||[],noms=f.sections.map(s=>s.t),d=$('#d');
-  d.innerHTML=`<div class="top"><div class="w"><button data-x>Fermer</button><span>Validée le ${esc(jour(f.date_validation))}</span></div></div><div class="w"><h2 tabindex="-1">${esc(f.nom)}</h2>
+  const f=F.find(x=>x.id===id);if(!f)return;ouvert=id;SRC=f.sources||[];const u=f.ajouts||[],noms=f.sections.map(s=>s.t),d=$('#d');
+  d.innerHTML=`<div class="top"><div class="w"><button data-x>Fermer</button><span>Validée le ${esc(jour(f.date_validation))}${LOUPE}</span></div>${BARRE}</div><div class="w"><h2 tabindex="-1">${esc(f.nom)}</h2>
   ${/^https:\/\//.test(f.urgence?.u||'')?`<a class="urg" href="${esc(f.urgence.u)}" target="_blank" rel="noopener noreferrer">${esc(f.urgence.t)}</a>`:''}
   ${f.cles.length?`<div class="cles"><ul>${f.cles.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></div>`:''}
   ${f.sections.length?`<div class="chips">${f.sections.map((s,i)=>`<button data-j="sc${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
@@ -152,12 +178,12 @@ function montre(id){
 function ferme(){ouvert=null;$('#d').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(b.id==='act'){b.textContent='Vérification…';actualise()}
-  else if(D.f){montre(D.f);try{history.pushState({f:D.f},'')}catch{}}
+  else if(D.f){montre(D.f);const f=F.find(x=>x.id===D.f);if(q.trim()&&!f._h.includes(norm(q)))ouvreR(q.trim());try{history.pushState({f:D.f},'')}catch{}}
   else if('g' in D){grp=D.g;dessine()}
   else if(D.j)document.getElementById(D.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
   else if('x' in D){if(history.state?.f)history.back();else ferme()}});
 addEventListener('popstate',()=>{if(history.state?.f)montre(history.state.f);else ferme()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&ouvert)$('#d [data-x]').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ouvert){if(!$('#d .rq').hidden)fermeR();else $('#d [data-x]').click()}});
 $('#q').addEventListener('input',e=>{q=e.target.value;dessine()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualise()});addEventListener('online',actualise);
 (async()=>{
