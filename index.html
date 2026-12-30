@@ -61,7 +61,7 @@ label{display:block;font-weight:600;font-size:16px;margin:20px 0 6px}
 #d input,#d textarea{width:100%;font-size:17px;line-height:1.45;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px}
 #d textarea{min-height:250px;resize:vertical}
 #save{font-size:14px;color:var(--mut);min-height:22px}
-.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.bar{position:fixed;z-index:2;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 .bar .w{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.bar .b{min-height:52px;font-size:18px}
 #d .chips{position:sticky;top:44px;background:var(--bg);z-index:1;padding-block:10px}
 #d .cles{background:var(--y);color:var(--k);margin:16px -18px 0;padding:16px 18px;font-size:18px;font-weight:500;line-height:1.38}
@@ -71,6 +71,12 @@ label{display:block;font-weight:600;font-size:16px;margin:20px 0 6px}
 .maj pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0 0}.maj button{text-decoration:underline;font-weight:600;padding:0}
 #d ol{padding-left:22px;margin:0;font-size:15px}#d ol a{display:inline;padding:0;font-weight:500}
 #d select{width:100%;min-height:48px;font:inherit;color:inherit;font-size:17px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+
+#d h4{font:700 18px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;margin:20px 0 8px}
+#d .pq{background:var(--soft);border-radius:8px;padding:10px 14px;margin:8px 0 14px;font-size:16px}#d .pq b{display:block;font-size:14px;color:var(--mut)}
+#d .tb{overflow-x:auto;margin:8px 0 14px}#d table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+#d th,#d td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);min-width:84px}#d th{font-weight:600;border-bottom:2px solid var(--ink)}#d td:first-child{font-weight:600}
+#d .urg{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;padding:8px 14px;border-radius:8px;background:#b3201a;color:#fff;font-size:18px;text-align:center}
 #toast{position:fixed;inset:auto 16px calc(92px + env(safe-area-inset-bottom,0px));z-index:9;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;min-height:52px}
 #toast button{font-weight:700;padding:0 14px;text-decoration:underline}
 
@@ -123,16 +129,24 @@ function dessine(){
   if(!h)h=!charge?(etat==='hors'?'<div class="empty"><h2>Aucune fiche enregistrée</h2><p>Ouvrez l\'appli une première fois avec du réseau.</p></div>':''):nq?'<div class="empty"><h2>Aucune fiche trouvée</h2><p>Essayez un autre mot.</p></div>':'<div class="empty"><h2>Aucune fiche validée</h2><p>Les fiches apparaissent ici après validation et publication.</p></div>';
   $('#res').innerHTML=h;
 }
+// lignes d'une rubrique : « ## » sous-titre, « > » pourquoi, « | a | b | » tableau (1re ligne = en-têtes)
+function corps(l){let h='',m='',T=[];const fin=()=>{if(m==='t'&&T.length){const [a,...r]=T;h+=`<div class="tb" tabindex="0"><table><thead><tr>${a.map(c=>`<th scope="col">${lk(c)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(c=>`<td>${lk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;T=[]}else if(m==='u')h+='</ul>';m=''};
+  for(const x of l){if(x[0]==='|'){if(m!=='t'){fin();m='t'}T.push(x.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()))}
+    else if(x.startsWith('## ')){fin();h+=`<h4>${lk(x.slice(3))}</h4>`}
+    else if(x.startsWith('> ')){fin();h+=`<p class="pq"><b>Comprendre</b> ${lk(x.slice(2))}</p>`}
+    else{if(m!=='u'){fin();m='u';h+='<ul>'}h+=`<li>${lk(x)}</li>`}}
+  fin();return h}
 const aj=a=>`<div class="maj"><span class="new">Veille, ${esc(jour(a.date))}</span>${a.conflit?`<p><b>À revoir dans la fiche :</b> ${esc(a.conflit)}</p>`:''}<pre>${esc(a.texte)}</pre></div>`;
 function montre(id){
   const f=F.find(x=>x.id===id);if(!f)return;ouvert=id;const u=f.ajouts||[],noms=f.sections.map(s=>s.t),d=$('#d');
   d.innerHTML=`<div class="top"><div class="w"><button data-x>Fermer</button><span>Validée le ${esc(jour(f.date_validation))}</span></div></div><div class="w"><h2 tabindex="-1">${esc(f.nom)}</h2>
+  ${/^https:\/\//.test(f.urgence?.u||'')?`<a class="urg" href="${esc(f.urgence.u)}" target="_blank" rel="noopener noreferrer">${esc(f.urgence.t)}</a>`:''}
   ${f.cles.length?`<div class="cles"><ul>${f.cles.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></div>`:''}
   ${f.sections.length?`<div class="chips">${f.sections.map((s,i)=>`<button data-j="sc${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
   ${u.filter(a=>!noms.includes(a.rubrique)).map(aj).join('')}
-  ${f.sections.map((s,i)=>`<section class="sc" id="sc${i}"><h3>${esc(s.t)}</h3>${u.filter(a=>a.rubrique===s.t).map(aj).join('')}<ul>${s.l.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></section>`).join('')}
+  ${f.sections.map((s,i)=>`<section class="sc" id="sc${i}"><h3>${esc(s.t)}</h3>${u.filter(a=>a.rubrique===s.t).map(aj).join('')}${corps(s.l)}</section>`).join('')}
   ${f.sources.length?`<h3>Sources</h3><ol>${f.sources.map(s=>`<li>${/^https?:\/\//.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`:esc(s.t)}</li>`).join('')}</ol>`:''}
-  <p class="warn">Les lignes sans numéro relèvent de la pratique usuelle. Aide-mémoire, à adapter au patient et aux protocoles du service.</p></div>`;
+  <p class="warn">Les lignes sans numéro ni source nommée relèvent de la pratique usuelle ou du raisonnement. Aide-mémoire, à adapter au patient et aux protocoles du service.</p></div>`;
   d.hidden=false;d.scrollTop=0;document.body.style.overflow='hidden';d.querySelector('[data-x]').focus({preventScroll:true});
 }
 function ferme(){ouvert=null;$('#d').hidden=true;document.body.style.overflow=''}
