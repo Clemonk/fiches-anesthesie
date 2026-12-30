@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiches d'anesthésie</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffd60a">
+<meta name="apple-mobile-web-app-title" content="Fiches anesth."><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<style>@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(polices/barlow-400.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(polices/barlow-500.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(polices/barlow-600.woff2) format('woff2')}@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(polices/barlow-sc-700.woff2) format('woff2')}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171612);--ink:light-dark(#17150c,#f4f1e4);--mut:light-dark(#625e4e,#aea994);--line:light-dark(#dedbd0,#39362b);--soft:light-dark(#f5f3ea,#232119);--y:#ffd60a;--k:#17150c;--red:light-dark(#b3201a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.12;margin:0;font-weight:700}
+p{margin:0}button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none}
+:focus-visible{outline:3px solid light-dark(#17150c,#ffd60a);outline-offset:2px}
+.w{max-width:720px;margin:auto;padding-inline:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{background:var(--y);color:var(--k);padding:18px 0 16px}
+header h1{font-size:34px}header p{font-size:15px;font-weight:500;margin-top:4px}
+#q{width:100%;min-height:46px;font-size:16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;margin-top:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;margin-inline:-18px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);border-radius:6px;padding:0 13px;font-size:15px;font-weight:500}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:22px 1fr;gap:12px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:20px}.row p{font-size:15px;color:var(--mut);margin-top:5px}
+.row{align-items:start}.lv{display:flex;flex-direction:column-reverse;gap:3px;padding-top:4px}.lv i{height:7px;border-radius:2px;background:var(--line)}
+.lv i.on{background:light-dark(#17150c,#ffd60a)}
+.sec{font-size:22px;padding:22px 0 4px}
+.empty{padding:44px 0;color:var(--mut)}.empty h2{color:var(--ink);font-size:24px;margin-bottom:6px}
+.key{font-size:14px;color:var(--mut);padding-top:10px}
+.fr{display:block;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.fr h3{font-size:20px}.fr p{font-size:15px;color:var(--mut);margin-top:3px}
+.new{display:inline-block;background:var(--y);color:var(--k);border-radius:4px;padding:0 7px;font-weight:600;font-size:14px}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.b{border:2px solid var(--ink);border-radius:8px;padding:0 16px;font-weight:600;font-size:16px}
+.b.p{background:var(--y);border-color:var(--y);color:var(--k)}
+
+
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav div{display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{min-height:62px;font-size:15px;font-weight:600;color:var(--mut);border-top:4px solid transparent}
+nav button b{display:block;font:700 21px/1 "Barlow Semi Condensed",sans-serif}
+nav [aria-current=page]{color:var(--ink);border-top-color:var(--y)}
+
+
+#d{position:fixed;inset:0;z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+#d .top{position:sticky;top:0;background:var(--y);color:var(--k);z-index:1}
+#d .top div{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+#d h2{font-size:28px;padding-top:20px}
+#d .ref{font-size:15px;color:var(--mut);margin-top:8px;overflow-wrap:anywhere}
+#d a{color:inherit;font-weight:600;display:inline-block;padding:9px 14px 9px 0}
+#d h3{font-size:19px;margin:22px 0 6px}
+#d .msg{font-size:19px;font-weight:500;line-height:1.42;margin-top:16px}
+#d ul{margin:0;padding-left:20px}#d li{margin-bottom:6px}
+.warn{background:var(--soft);padding:12px 14px;border-radius:8px;font-size:15px;margin-top:20px}
+label{display:block;font-weight:600;font-size:16px;margin:20px 0 6px}
+#d input,#d textarea{width:100%;font-size:17px;line-height:1.45;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px}
+#d textarea{min-height:250px;resize:vertical}
+#save{font-size:14px;color:var(--mut);min-height:22px}
+.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .w{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.bar .b{min-height:52px;font-size:18px}
+#d .chips{position:sticky;top:44px;background:var(--bg);z-index:1;padding-block:10px}
+#d .cles{background:var(--y);color:var(--k);margin:16px -18px 0;padding:16px 18px;font-size:18px;font-weight:500;line-height:1.38}
+#d .cles ul{padding-left:18px}#d .sc{scroll-margin-top:112px}#d .sc h3{font-size:22px;margin-top:26px}
+#d sup{font-size:12px;color:var(--mut);margin-left:2px}#d .cles sup{color:inherit}
+.maj{border:2px solid var(--y);border-radius:8px;padding:12px 14px;margin:12px 0}
+.maj pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0 0}.maj button{text-decoration:underline;font-weight:600;padding:0}
+#d ol{padding-left:22px;margin:0;font-size:15px}#d ol a{display:inline;padding:0;font-weight:500}
+#d select{width:100%;min-height:48px;font:inherit;color:inherit;font-size:17px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+#toast{position:fixed;inset:auto 16px calc(92px + env(safe-area-inset-bottom,0px));z-index:9;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;min-height:52px}
+#toast button{font-weight:700;padding:0 14px;text-decoration:underline}
+
+body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+header{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#d .top{padding-top:env(safe-area-inset-top,0px)}#d .top button{padding:0 14px 0 0}
+#d{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+#d .chips{top:calc(44px + env(safe-area-inset-top,0px))}#d .sc{scroll-margin-top:calc(112px + env(safe-area-inset-top,0px))}
+#etat{font-size:14px;color:var(--mut);padding-top:26px}
+#etat button{text-decoration:underline;font-weight:600;padding:0;display:block}
+</style></head><body>
+<header><div class="w"><h1>Fiches d'anesthésie</h1><p id="sub">Chargement…</p></div></header>
+<main class="w"><input id="q" type="search" placeholder="Intervention, médicament, mot-clé" aria-label="Rechercher une fiche"><div class="chips" id="gc"></div><div id="res"></div><div id="etat"></div></main>
+<div id="d" role="dialog" aria-modal="true" aria-label="Fiche" hidden></div>
+<script>
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s||'').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const jour=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''};
+const lk=t=>esc(t).replace(/ ?\[(\d+)\]/g,'<sup>$1</sup>'),URLF='fiches.json',CACHE='donnees';
+const lire=k=>{try{return localStorage.getItem(k)}catch{return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let F=[],maj='',charge=false,grp='',q='',ouvert=null,occupe=false,etat='';
+function recu(d){
+  if(!d||!Array.isArray(d.fiches))throw 0;
+  F=d.fiches;maj=d.maj||'';charge=true;
+  F.forEach(f=>{f._h=norm([f.nom,...(f.synonymes||[])].join(' '));f._t=norm([f._h,...f.cles,...f.sections.flatMap(s=>s.l),...(f.ajouts||[]).map(a=>a.texte)].join(' '))});
+  dessine();if(ouvert&&!F.some(f=>f.id===ouvert))ferme();
+}
+async function actualise(){
+  if(occupe)return;occupe=true;
+  try{
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+    const r=await fetch(URLF+'?t='+Date.now(),{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;
+    const x=await r.text();clearTimeout(t);const d=JSON.parse(x);
+    recu(d);etat='ok';ecrire('verifie',new Date().toISOString());
+    try{await (await caches.open(CACHE)).put(URLF,new Response(x,{headers:{'content-type':'application/json'}}))}catch{etat='sanscache'}
+  }catch{etat='hors'}
+  occupe=false;dessine();
+}
+function dessine(){
+  const n=F.length,v=lire('verifie');
+  $('#sub').textContent=!charge?(etat==='hors'?'Pas de connexion':'Chargement…'):`${n} fiche${n>1?'s':''} validée${n>1?'s':''}`;
+  const vieux=v&&Date.now()-new Date(v)>30*864e5;
+  $('#etat').innerHTML=`${etat==='hors'?'<p>Hors connexion : fiches enregistrées sur ce téléphone.</p>':''}${etat==='sanscache'?'<p>Les fiches n\'ont pas pu être enregistrées pour un usage hors connexion.</p>':''}${maj?`<p>Fiches mises à jour le ${esc(jour(maj))}.</p>`:''}${v?`<p>Dernière vérification : ${esc(new Date(v).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}.${vieux?' Plus de 30 jours : reconnectez-vous.':''}</p>`:''}<button id="act">Vérifier maintenant</button><p>Aide-mémoire pour anesthésistes, à adapter au patient et aux protocoles du service.</p>`;
+  const gs=[...new Set(F.map(f=>f.groupe))].sort((a,b)=>(b==='Crises au bloc')-(a==='Crises au bloc')||(a==='Thèmes')-(b==='Thèmes')||a.localeCompare(b,'fr'));if(!gs.includes(grp))grp='';
+  $('#gc').innerHTML=gs.length>1?`<button data-g="" aria-pressed="${!grp}">Toutes</button>`+gs.map(g=>`<button data-g="${esc(g)}" aria-pressed="${g===grp}">${esc(g)}</button>`).join(''):'';
+  const nq=norm(q),li=f=>`<button class="fr" data-f="${esc(f.id)}"><h3>${esc(f.nom)}</h3><p>Validée le ${esc(jour(f.date_validation))}${f.ajouts?.length?` <span class="new">${f.ajouts.length} mise${f.ajouts.length>1?'s':''} à jour</span>`:''}</p></button>`;
+  let h='';
+  if(nq)h=F.filter(f=>nq.split(' ').every(w=>f._t.includes(w))).sort((a,b)=>b._h.includes(nq)-a._h.includes(nq)||a.nom.localeCompare(b.nom,'fr')).map(li).join('');
+  else for(const g of gs)if(!grp||g===grp)h+=`<h2 class="sec">${esc(g)}</h2>`+F.filter(f=>f.groupe===g).sort((a,b)=>a.nom.localeCompare(b.nom,'fr')).map(li).join('');
+  if(!h)h=!charge?(etat==='hors'?'<div class="empty"><h2>Aucune fiche enregistrée</h2><p>Ouvrez l\'appli une première fois avec du réseau.</p></div>':''):nq?'<div class="empty"><h2>Aucune fiche trouvée</h2><p>Essayez un autre mot.</p></div>':'<div class="empty"><h2>Aucune fiche validée</h2><p>Les fiches apparaissent ici après validation et publication.</p></div>';
+  $('#res').innerHTML=h;
+}
+const aj=a=>`<div class="maj"><span class="new">Veille, ${esc(jour(a.date))}</span>${a.conflit?`<p><b>À revoir dans la fiche :</b> ${esc(a.conflit)}</p>`:''}<pre>${esc(a.texte)}</pre></div>`;
+function montre(id){
+  const f=F.find(x=>x.id===id);if(!f)return;ouvert=id;const u=f.ajouts||[],noms=f.sections.map(s=>s.t),d=$('#d');
+  d.innerHTML=`<div class="top"><div class="w"><button data-x>Fermer</button><span>Validée le ${esc(jour(f.date_validation))}</span></div></div><div class="w"><h2 tabindex="-1">${esc(f.nom)}</h2>
+  ${f.cles.length?`<div class="cles"><ul>${f.cles.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></div>`:''}
+  ${f.sections.length?`<div class="chips">${f.sections.map((s,i)=>`<button data-j="sc${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
+  ${u.filter(a=>!noms.includes(a.rubrique)).map(aj).join('')}
+  ${f.sections.map((s,i)=>`<section class="sc" id="sc${i}"><h3>${esc(s.t)}</h3>${u.filter(a=>a.rubrique===s.t).map(aj).join('')}<ul>${s.l.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></section>`).join('')}
+  ${f.sources.length?`<h3>Sources</h3><ol>${f.sources.map(s=>`<li>${/^https?:\/\//.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`:esc(s.t)}</li>`).join('')}</ol>`:''}
+  <p class="warn">Les lignes sans numéro relèvent de la pratique usuelle. Aide-mémoire, à adapter au patient et aux protocoles du service.</p></div>`;
+  d.hidden=false;d.scrollTop=0;document.body.style.overflow='hidden';d.querySelector('[data-x]').focus({preventScroll:true});
+}
+function ferme(){ouvert=null;$('#d').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(b.id==='act'){b.textContent='Vérification…';actualise()}
+  else if(D.f){montre(D.f);try{history.pushState({f:D.f},'')}catch{}}
+  else if('g' in D){grp=D.g;dessine()}
+  else if(D.j)document.getElementById(D.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+  else if('x' in D){if(history.state?.f)history.back();else ferme()}});
+addEventListener('popstate',()=>{if(history.state?.f)montre(history.state.f);else ferme()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ouvert)$('#d [data-x]').click()});
+$('#q').addEventListener('input',e=>{q=e.target.value;dessine()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualise()});addEventListener('online',actualise);
+(async()=>{
+  if(history.state?.f)history.replaceState(null,'');
+  try{const r=await caches.match(URLF,{cacheName:CACHE});if(r)recu(await r.json())}catch{}
+  actualise();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.storage?.persist?.().catch(()=>{});
+})();
+</script></body></html>
