@@ -1,4 +1,232 @@
 {
- "maj": "2026-12-30",
- "fiches": []
+ "maj": "2026-12-31",
+ "fiches": [
+  {
+   "id": "blocs-du-membre-inferieur",
+   "nom": "Blocs du membre inférieur",
+   "groupe": "Anesthésie locorégionale",
+   "synonymes": [
+    "fémoral",
+    "canal des adducteurs",
+    "saphène",
+    "iliofascial",
+    "PENG",
+    "sciatique",
+    "poplité",
+    "iPACK",
+    "cheville",
+    "genou",
+    "hanche"
+   ],
+   "date_validation": "2026-12-30",
+   "cles": [
+    "Préférer les blocs qui épargnent la force : canal des adducteurs pour le genou, PENG pour la hanche.",
+    "Tout bloc fémoral expose à la chute : lever accompagné.",
+    "Volumes ci-dessous sous échographie ; dose totale à calculer pour chaque patient."
+   ],
+   "sections": [
+    {
+     "t": "Iliofascial supra-inguinal",
+     "l": [
+      "Pour : fracture et prothèse de hanche [1], fémur.",
+      "Volume : 27 ml de ropivacaïne 0,25 % efficaces chez 95 % [2] ; 30 ml en pratique.",
+      "Bloc de diffusion : volume élevé, concentration basse. Faiblesse du quadriceps possible."
+     ]
+    },
+    {
+     "t": "PENG",
+     "l": [
+      "Pour : fracture et prothèse de hanche [1].",
+      "Volume : 20 ml dans la plupart des études. Un essai recommande 10 ml à 0,5 % pour limiter la faiblesse du quadriceps [3].",
+      "Ne couvre pas la peau : ajouter le nerf cutané latéral de la cuisse, 3 à 5 ml, ou une infiltration.",
+      "Traité comme un bloc profond par l'ESAIC [4]."
+     ]
+    },
+    {
+     "t": "Fémoral",
+     "l": [
+      "Pour : diaphyse fémorale, patella, douleur majeure du genou.",
+      "Volume : 10 à 15 ml.",
+      "Quadriceps bloqué : attelle ou lever accompagné jusqu'à la levée.",
+      "Superficiel et compressible [5]."
+     ]
+    },
+    {
+     "t": "Canal des adducteurs",
+     "l": [
+      "Pour : prothèse et arthroscopie du genou, ligament croisé ; territoire saphène de la jambe et de la cheville.",
+      "Volume : 10 ml ; davantage ne prolonge pas le bloc [6].",
+      "Force du quadriceps en grande partie conservée. Associer infiltration ou iPACK pour la face postérieure."
+     ]
+    },
+    {
+     "t": "iPACK",
+     "l": [
+      "Pour : douleur postérieure après prothèse de genou.",
+      "Volume : 15 à 20 ml à faible concentration.",
+      "Risque : ponction poplitée, diffusion au nerf fibulaire commun (pied tombant)."
+     ]
+    },
+    {
+     "t": "Sciatique poplité",
+     "l": [
+      "Pour : cheville, pied, tendon d'Achille ; avec saphène si la face interne est concernée.",
+      "Volume : ropivacaïne 0,5 %, 16 ml efficaces chez 90 % [6]. 15 à 20 ml en pratique.",
+      "Installation lente : prévoir 30 à 45 min.",
+      "Superficiel [5]. Pied insensible : botte ou attelle, pas d'appui."
+     ]
+    },
+    {
+     "t": "Sciatique proximal",
+     "l": [
+      "Pour : chirurgie sous le genou avec garrot de cuisse, amputation.",
+      "Volume : 10 à 15 ml [6] par voie subglutéale.",
+      "Bloc profond [4]. Bloque les ischiojambiers : marche impossible sans aide."
+     ]
+    },
+    {
+     "t": "Cheville",
+     "l": [
+      "Pour : avant-pied, geste superficiel du pied.",
+      "Volume : 3 à 5 ml par nerf (tibial, fibulaire profond, fibulaire superficiel, sural, saphène).",
+      "Pas d'adrénaline si artériopathie ou pied diabétique."
+     ]
+    },
+    {
+     "t": "Pièges",
+     "l": [
+      "Prothèse de hanche programmée : la SFAR ne recommandait pas de bloc systématique en 2016 [7]. PROSPECT recommande iliofascial supra-inguinal ou PENG [1].",
+      "Carré des lombes et érecteurs lombaires pour la hanche : non recommandés [1].",
+      "Fracture de jambe : voir la fiche, risque de syndrome des loges.",
+      "Bloc bilatéral ou associé à une infiltration : dose totale vite atteinte.",
+      "Escarre du talon sous bloc prolongé : décharger le talon."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "PROSPECT, prothèse totale de hanche, mise à jour",
+     "u": "https://doi.org/10.1111/anae.70299"
+    },
+    {
+     "t": "Bloc iliofascial supra-inguinal, volume efficace, 2020",
+     "u": "https://doi.org/10.1038/s41598-020-79059-7"
+    },
+    {
+     "t": "Bloc PENG, volume et force du quadriceps, essai",
+     "u": "https://doi.org/10.2147/JPR.S445000"
+    },
+    {
+     "t": "ESAIC-ESRA, anesthésie locorégionale et antithrombotiques, 2022",
+     "u": "https://doi.org/10.1097/EJA.0000000000001600"
+    },
+    {
+     "t": "GIHP-SFAR, anticoagulants et procédure programmée, 2026",
+     "u": "https://www.sfcardio.fr/wp-content/uploads/2026/04/GIHP-Anticoagulants-2604.pdf"
+    },
+    {
+     "t": "SFAR, conférence : volumes et concentrations, 2017",
+     "u": "https://sfar.org/wp-content/uploads/2017/10/Cuvillon-Volumes-et-concentrations-en-anesthesie-locoregionale-.pdf"
+    },
+    {
+     "t": "SFAR, anesthésie locorégionale périnerveuse, 2016",
+     "u": "https://sfar.org/wp-content/uploads/2019/10/rfe-anesthesie-loco-regionale-perinerveuse.pdf"
+    }
+   ],
+   "ajouts": []
+  },
+  {
+   "id": "chirurgie-bariatrique",
+   "nom": "Chirurgie bariatrique",
+   "groupe": "Digestif",
+   "synonymes": [
+    "sleeve",
+    "bypass gastrique",
+    "anneau gastrique",
+    "obésité"
+   ],
+   "date_validation": "2026-12-30",
+   "cles": [
+    "Voir « Obésité et apnées du sommeil » pour les poids de calcul et les voies aériennes.",
+    "Sleeve ou bypass : céfoxitine 2 g [1].",
+    "Tachycardie postopératoire : fistule jusqu'à preuve du contraire."
+   ],
+   "sections": [
+    {
+     "t": "Avant l'intervention",
+     "l": [
+      "Tabac arrêté au moins 4 semaines avant [2].",
+      "Apnées du sommeil dépistées et appareillées ; PPC apportée.",
+      "Analogue du GLP-1 : voir « Jeûne et estomac plein ».",
+      "Bilan nutritionnel : fer, B12, folates, vitamine D, thiamine."
+     ]
+    },
+    {
+     "t": "Anesthésie",
+     "l": [
+      "Position rampe, préoxygénation en pression positive, vidéolaryngoscope.",
+      "Entretien : AIVOC ou halogéné peu soluble ; opioïdes réduits.",
+      "Bloc profond possible pour le chirurgien ; décurarisation complète et mesurée [2].",
+      "Tube de calibration gastrique : confirmer qu'il est retiré avant l'agrafage.",
+      "Test au bleu : annoncer, ballonnet gonflé."
+     ]
+    },
+    {
+     "t": "Antibioprophylaxie",
+     "l": [
+      "Sleeve, bypass : céfoxitine 2 g, puis 1 g toutes les 2 h [1].",
+      "Anneau : céfazoline 2 g, puis 1 g toutes les 4 h [1].",
+      "Allergie, sleeve ou bypass : gentamicine 6 à 7 mg/kg + métronidazole 1 g [1].",
+      "IMC > 50 : dose de 4 g ou réinjections rapprochées, à décider collégialement [1]."
+     ]
+    },
+    {
+     "t": "Analgésie",
+     "l": [
+      "Paracétamol et AINS ou coxib [3] ; l'AINS se discute avec le chirurgien après un bypass (ulcère).",
+      "TAP bloc bilatéral et infiltration des trocarts [3].",
+      "Dexaméthasone IV [3]. Gabapentinoïdes : plus recommandés [3]."
+     ]
+    },
+    {
+     "t": "Après l'intervention",
+     "l": [
+      "Prophylaxie multimodale des NVPO pour tous [2].",
+      "PPC reprise dès la SSPI chez le patient appareillé [2].",
+      "Pas de sonde gastrique ni de drain systématiques [2].",
+      "HBPM au moins 10 jours [4] ; IMC ≥ 40 : énoxaparine 4 000 UI deux fois par jour [4].",
+      "Inhibiteur de la pompe à protons au moins 30 jours après bypass [2]."
+     ]
+    },
+    {
+     "t": "Pièges",
+     "l": [
+      "Fréquence cardiaque > 120/min, douleur d'épaule, fièvre ou angoisse : scanner ou réexploration, même abdomen souple.",
+      "Vomissements prolongés : thiamine IV avant tout glucosé.",
+      "Sonde gastrique posée à l'aveugle après sleeve ou bypass : interdit.",
+      "Rhabdomyolyse des fessiers si intervention longue."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "SFAR-SPILF, antibioprophylaxie, 2024",
+     "u": "https://sfar.org/wp-content/uploads/2024/02/RFE-antibioprophylaxie-2023_V1.3_pour-mise-sur-site-janvier-2024.pdf"
+    },
+    {
+     "t": "ERAS, chirurgie bariatrique, 2021",
+     "u": "https://doi.org/10.1007/s00268-021-06394-9"
+    },
+    {
+     "t": "PROSPECT, sleeve, 2026",
+     "u": "https://doi.org/10.1097/EJA.0000000000002296"
+    },
+    {
+     "t": "GIHP-SFAR, prévention de la thrombose veineuse, 2024",
+     "u": "https://sfar.org/wp-content/uploads/2024/05/240516-Txt-definitif-.pdf"
+    }
+   ],
+   "ajouts": []
+  }
+ ]
 }
